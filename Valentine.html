@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Be My Valentine ❤️</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #ff758c, #ff7eb3);
+      font-family: 'Segoe UI', sans-serif;
+      overflow: hidden;
+    }
+
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+      max-width: 360px;
+      z-index: 1;
+    }
+
+    .photo {
+      width: 100%;
+      border-radius: 15px;
+      margin-bottom: 15px;
+      object-fit: cover;
+    }
+
+    h1 {
+      color: #ff4d6d;
+      margin-bottom: 10px;
+    }
+
+    p {
+      color: #555;
+      font-size: 16px;
+      margin-bottom: 25px;
+    }
+
+    button {
+      padding: 12px 25px;
+      font-size: 16px;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      margin: 5px;
+    }
+
+    .yes {
+      background: #ff4d6d;
+      color: white;
+    }
+
+    .no {
+      background: #ddd;
+      color: #333;
+      position: absolute;
+    }
+
+    .hearts span {
+      position: absolute;
+      color: rgba(255,255,255,0.7);
+      animation: float 6s linear infinite;
+      font-size: 20px;
+    }
+
+    @keyframes float {
+      0% {
+        transform: translateY(100vh);
+        opacity: 0;
+      }
+      50% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-10vh);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="hearts">
+    <span>❤️</span><span>💖</span><span>💕</span><span>💘</span><span>❤️</span>
+  </div>
+
+  <div class="card">
+    <!-- 🔽 YOUR PHOTO HERE -->
+    <img src="photo.jpg" alt="Us ❤️" class="photo">
+
+    <h1>Hey My Love ❤️</h1>
+    <p>
+      Every moment with you feels special…<br>
+      So I wanted to ask you properly 💕<br><br>
+      Will you be my Valentine?
+    </p>
+
+    <button class="yes" onclick="yesClicked()">Yes 💖</button>
+    <button class="no" onmouseover="moveButton(this)">No 🙈</button>
+  </div>
+
+  <script>
+    function yesClicked() {
+      document.body.innerHTML = `
+        <div style="
+          display:flex;
+          justify-content:center;
+          align-items:center;
+          height:100vh;
+          flex-direction:column;
+          color:white;
+          font-family:'Segoe UI',sans-serif;
+          text-align:center;">
+          <h1>YAYYY ❤️😍</h1>
+          <p>You just made my heart so happy 💕</p>
+          <p>Happy Valentine’s Day, my love 🌹</p>
+        </div>
+      `;
+    }
+
+    function moveButton(btn) {
+      const x = Math.random() * (window.innerWidth - btn.offsetWidth);
+      const y = Math.random() * (window.innerHeight - btn.offsetHeight);
+      btn.style.left = x + 'px';
+      btn.style.top = y + 'px';
+    }
+
+    const hearts = document.querySelectorAll('.hearts span');
+    hearts.forEach(heart => {
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDelay = Math.random() * 5 + 's';
+      heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+    });
+  </script>
+
+</body>
+</html>
